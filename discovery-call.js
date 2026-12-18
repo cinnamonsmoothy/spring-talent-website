@@ -6,13 +6,20 @@
   const hero = document.querySelector('main > section');
   const mobile = matchMedia('(max-width:900px)');
   let anchorY = Math.max(0, scrollY);
+  let lastCallY = anchorY;
+  let scrollingDown = false;
   let hidden = false;
   let frame = 0;
   function paint() {
     frame = 0;
     const current = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
     const menuOpen = document.documentElement.classList.contains('nav-open');
-    const visible = !menuOpen;
+    const change = current - lastCallY;
+    if (Math.abs(change) >= 3) {
+      scrollingDown = change > 0;
+      lastCallY = current;
+    }
+    const visible = !menuOpen && (mobile.matches || (scrollingDown && current > 60));
     const pastHero = hero ? hero.getBoundingClientRect().bottom <= 0 : current > 60;
     if (call) {
       call.classList.toggle('is-visible', visible);
@@ -37,6 +44,8 @@
     frame = 0;
     anchorY = Math.max(0, scrollY);
     hidden = false;
+    lastCallY = anchorY;
+    scrollingDown = false;
     paint();
   }
   addEventListener('scroll', queue, {passive:true});
