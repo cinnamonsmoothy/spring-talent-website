@@ -14,6 +14,7 @@
     if (restoreFocus) sectorToggle.focus();
   }
   function setMenu(open) {
+    nav.inert = innerWidth <= 900 && !open;
     const wasOpen = header.classList.contains('menu-open');
     header.classList.toggle('menu-open', open);
     document.documentElement.classList.toggle('nav-open', open);
@@ -53,6 +54,10 @@
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   });
-  addEventListener('resize', () => { if (innerWidth > 900) setMenu(false); });
+  nav.inert = innerWidth <= 900;
+  addEventListener('resize', () => {
+    if (innerWidth > 900) setMenu(false);
+    nav.inert = innerWidth <= 900 && !header.classList.contains('menu-open');
+  });
   window.SpringsNavigation = {setMenu};
 })();

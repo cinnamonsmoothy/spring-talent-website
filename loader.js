@@ -37,7 +37,7 @@
   // A failed or slow asset must never leave the page locked behind the loader.
   const deadline = window.setTimeout(finish, 5500);
   const hero = new Image();
-  hero.src = 'assets/hero-morocco-restored-poster.webp';
+  hero.src = matchMedia('(max-width:760px)').matches ? 'assets/hero-morocco-mobile.webp' : 'assets/hero-morocco-restored-poster.webp';
   const ready = Promise.allSettled([hero.decode(), document.fonts.ready]);
   const formation = Promise.allSettled(
     [...loader.querySelectorAll('.loader-flow')].flatMap(element =>

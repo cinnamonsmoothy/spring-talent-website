@@ -885,3 +885,11 @@ html.nav-open{overflow:hidden}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.pattern-illumination,.site-nav>.pattern-illumination{display:none}}
 
 .hero-picture{position:absolute;inset:0;display:block;width:100%;height:100%}
+
+/* One inherited rotation keeps the illuminated and bronze strokes registered,
+   including when the touch highlight is temporarily hidden. */
+@property --hero-pattern-angle{syntax:"<angle>";inherits:true;initial-value:0deg}
+.hero-zellige{animation:hero-pattern-clock 180s linear infinite}
+.hero-zellige .hero-zellige-pattern{animation:none;transform:rotate(var(--hero-pattern-angle))}
+@keyframes hero-pattern-clock{to{--hero-pattern-angle:360deg}}
+@media(prefers-reduced-motion:reduce){.hero-zellige{animation:none}}

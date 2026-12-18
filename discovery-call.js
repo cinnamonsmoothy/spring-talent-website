@@ -1,35 +1,39 @@
-/* Shared scroll-direction behaviour for the floating discovery invitation. */
+/* Shared scroll direction, with compact upward-scroll controls on phones. */
 (() => {
   'use strict';
   const call = document.querySelector('.discovery-call');
-  if (!call) return;
+  const header = document.querySelector('.site-header');
+  const mobile = matchMedia('(max-width:900px)');
   let lastY = Math.max(0, scrollY);
-  let down = false;
+  let direction = 0;
   let frame = 0;
   function paint() {
     frame = 0;
     const current = Math.max(0, scrollY);
     const change = current - lastY;
     if (Math.abs(change) >= 2) {
-      down = change > 0;
+      direction = change > 0 ? 1 : -1;
       lastY = current;
     }
-    const visible = down && current > 60 && !document.documentElement.classList.contains('nav-open');
-    call.classList.toggle('is-visible', visible);
-    call.inert = !visible;
+    const menuOpen = document.documentElement.classList.contains('nav-open');
+    const visible = (mobile.matches ? direction === -1 : direction === 1) && current > 60 && !menuOpen;
+    if (call) {
+      call.classList.toggle('is-visible', visible);
+      call.inert = !visible;
+    }
+    header?.classList.toggle('is-scroll-hidden', mobile.matches && direction === 1 && current > 60 && !menuOpen);
   }
   function queue() { if (!frame) frame = requestAnimationFrame(paint); }
   function reset() {
     cancelAnimationFrame(frame);
     frame = 0;
     lastY = Math.max(0, scrollY);
-    down = false;
-    call.classList.remove('is-visible');
-    call.inert = true;
+    direction = 0;
+    paint();
   }
-  addEventListener('scroll', queue, {passive: true});
+  addEventListener('scroll', queue, {passive:true});
   addEventListener('pageshow', reset);
-  addEventListener('resize', reset);
+  mobile.addEventListener('change', reset);
   document.addEventListener('springs:menu', reset);
   reset();
 })();
