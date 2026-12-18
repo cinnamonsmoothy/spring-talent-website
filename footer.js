@@ -18,6 +18,7 @@
       <p>Registered office: 167-169 Great Portland Street, 5th Floor, London, United Kingdom, W1W 5PF</p>
     </div>
     <div class="container footer-inner"><p>&copy; <span id="year">${new Date().getFullYear()}</span> SPRINGS TALENT AND OPERATIONS LTD.</p><p>UK-based partner. Moroccan talent.</p></div>
+    <div class="container footer-credit"><a href="https://sitehoney.co.uk/">Made with &#10084;&#65039; by Sitehoney</a></div>
     <!-- Add approved Privacy/Cookie Policy links and the verified ICO number when supplied. -->
   `;
 })();

@@ -125,3 +125,9 @@
   .site-header.menu-open .site-nav{transition:opacity 200ms ease,visibility 0s}
 }
 @media(prefers-reduced-motion:reduce){.site-header .site-nav{transition:none}}
+
+@media(max-width:760px){
+  .hero h1,.about-hero h1,.property-hero h1{font-size:clamp(44px,14vw,88px);line-height:1.02;letter-spacing:-.035em;max-width:100%;text-wrap:balance}
+  .hero-description,.about-hero-copy p,.property-hero-copy>p{font-size:14px;line-height:1.75}
+  .property-hero-copy .property-hero-detail{font-size:13px}
+}
