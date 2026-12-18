@@ -116,3 +116,12 @@
   .discovery-icon,.discovery-icon svg{width:26px;height:26px}
 }
 @media(prefers-reduced-motion:reduce){.site-header .site-nav{transition:none}}
+
+/* Keep the header at its normal height throughout the overlay fade. Expanding
+   its cream surface to a viewport caused a flash when the menu closed. */
+@media(max-width:900px){
+  .site-header,.site-header.menu-open{height:var(--header-height);backdrop-filter:none}
+  .site-header .site-nav{transition:opacity 200ms ease,visibility 0s linear 200ms}
+  .site-header.menu-open .site-nav{transition:opacity 200ms ease,visibility 0s}
+}
+@media(prefers-reduced-motion:reduce){.site-header .site-nav{transition:none}}

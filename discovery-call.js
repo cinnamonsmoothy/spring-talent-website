@@ -3,6 +3,7 @@
   'use strict';
   const call = document.querySelector('.discovery-call');
   const header = document.querySelector('.site-header');
+  const hero = document.querySelector('main > section');
   const mobile = matchMedia('(max-width:900px)');
   let lastY = Math.max(0, scrollY);
   let direction = 0;
@@ -16,12 +17,13 @@
       lastY = current;
     }
     const menuOpen = document.documentElement.classList.contains('nav-open');
-    const visible = (mobile.matches ? direction === -1 : direction === 1) && current > 60 && !menuOpen;
+    const visible = !menuOpen;
+    const pastHero = hero ? hero.getBoundingClientRect().bottom <= 0 : current > 60;
     if (call) {
       call.classList.toggle('is-visible', visible);
       call.inert = !visible;
     }
-    header?.classList.toggle('is-scroll-hidden', mobile.matches && direction === 1 && current > 60 && !menuOpen);
+    header?.classList.toggle('is-scroll-hidden', mobile.matches && direction === 1 && pastHero && !menuOpen);
   }
   function queue() { if (!frame) frame = requestAnimationFrame(paint); }
   function reset() {
