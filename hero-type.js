@@ -1,7 +1,7 @@
 /* Fit each mobile headline line independently, preserving its colour and italics. */
 (() => {
   const heading = document.querySelector('.hero h1, .about-hero h1, .property-hero h1');
-  if (!heading) return;
+  if (!heading || heading.hasAttribute('data-fixed-lines')) return;
   const original = heading.innerHTML;
   const mobile = matchMedia('(max-width:760px)');
   let timer;
