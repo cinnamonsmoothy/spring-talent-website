@@ -1,0 +1,26 @@
+/* Role-led cards use the three sectors and retainers in the client's website notes. */
+.sectors-section .section-intro{max-width:760px}
+.sectors-section .section-intro h2{font-size:clamp(44px,4.2vw,64px)}
+.role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:stretch}
+.role-card{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;padding:32px 27px 26px;background:#c6ac87;color:#172b40;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+.role-card::before{content:"";position:absolute;inset:1px;z-index:-1;background:#fcf8f1;clip-path:inherit}
+.role-icon{display:grid;place-items:center;width:52px;height:52px;margin-bottom:22px;background:url("assets/process-step.svg") center / contain no-repeat;color:#edc48c}
+.role-icon .icon{width:22px;height:22px;stroke-width:1.3}
+.role-card h3{font-family:var(--heading);font-size:34px;font-weight:500;line-height:1.07;letter-spacing:-.02em;min-height:110px;margin-bottom:22px}
+.role-card h3>span{display:block;font-size:25px;margin-top:7px;color:#8f6e44;letter-spacing:0}
+.role-retainer{font-family:var(--heading);font-size:48px;line-height:1;font-weight:600;letter-spacing:-.03em}
+.role-retainer>span{font-family:var(--body);font-size:12px;font-weight:400;letter-spacing:0;color:#6d716e}
+.role-language{font-size:11px;color:#8a6d45;margin-top:10px}
+.role-description{font-size:13px;line-height:1.85;color:#62676b;margin:24px 0 18px;min-height:72px;max-width:295px}
+.role-card ul{display:grid;gap:12px;width:100%;margin:0 0 24px;text-align:left}
+.role-card li{font-size:13px;line-height:1.7;padding-left:17px;position:relative}
+.role-card li::before{content:"";position:absolute;width:4px;height:4px;left:2px;top:9px;background:#b08b58;transform:rotate(45deg)}
+.role-tools{font-size:10px;line-height:1.8;color:#8a6d45;margin-top:auto;margin-bottom:22px}
+.role-card .springs-cta{width:230px;font-size:13px}
+.role-explore{font-size:11px;color:#7e5b31;margin-top:17px;text-underline-offset:4px}
+.role-explore:hover{text-decoration:underline}
+.roles-note{font-size:12px;line-height:1.9;color:#6e747a;margin:30px auto 0;max-width:760px}
+.roles-note a{white-space:nowrap;color:#80592d;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1150px){.role-grid{gap:18px}.role-card{padding:28px 20px 24px}.role-card h3{font-size:30px;min-height:112px}.role-description{min-height:94px}.role-card li{font-size:12px}.role-retainer{font-size:44px}}
+@media(max-width:900px){.role-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto;gap:28px}.role-card{padding:32px}.role-card h3{font-size:37px;min-height:0}.role-description{min-height:0;max-width:380px}.role-card ul{max-width:380px;gap:12px}.role-card li{font-size:14px}.role-card .springs-cta{width:240px}.role-tools{margin-top:0}}
+@media(max-width:400px){.role-card{padding:28px 22px}.role-card h3{font-size:32px}.role-card li{font-size:13px}.role-card h3>span{font-size:24px}.role-retainer{font-size:44px}}

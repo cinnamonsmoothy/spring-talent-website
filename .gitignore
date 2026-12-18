@@ -1,0 +1,25 @@
+# Client notes, local tooling, backups and intermediate artwork stay local.
+/tools/
+/*.docx
+/README.txt
+/*-review*.png
+/*-review*.jpg
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+.env.*
+/assets/hero-foliage-restored-4k.png
+/assets/hero-foliage.png
+/assets/hero-morocco-2x.webp
+/assets/hero-morocco-4k-source.png
+/assets/hero-morocco-4k.webp
+/assets/hero-morocco-restored-4k.png
+/assets/hero-morocco.png
+/assets/lenis-snap.min.js
+/assets/logo-dark-full.svg
+/assets/logo-light-full.svg
+/assets/logo-mark.svg
+/assets/logo-original.webp
+/assets/orange-swoosh.png
+/assets/process-hook.svg

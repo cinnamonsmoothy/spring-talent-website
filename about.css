@@ -1,0 +1,102 @@
+/* About Springs: a simple introduction to our people and partnership. */
+.about-page{background:#fff}
+.about-page em{font-style:italic;font-weight:500}
+.about-hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 60% 100%,#b864354f 0%,#a5572e20 43%,#a5572e00 80%),linear-gradient(180deg,#0e1d30 0%,#152334 55%,#1c2938 100%);color:#fff4e6;padding:calc(var(--header-height) + 65px) 0 90px;min-height:94svh;display:flex;align-items:center}
+.about-hero-pattern{position:absolute;inset:0;pointer-events:none;user-select:none}
+.about-hero-pattern::before,.about-hero-pattern::after{content:"";position:absolute;inset:0;background:url("assets/hero-zellige.svg") left -350px center / 1500px 1500px repeat}
+.about-hero-pattern::before{opacity:.14}
+.about-hero-pattern::after{background-image:url("assets/hero-zellige-highlight.svg");opacity:0;transition:opacity .2s ease;-webkit-mask-image:radial-gradient(circle 170px at var(--pattern-x,-300px) var(--pattern-y,-300px),#000,transparent);mask-image:radial-gradient(circle 170px at var(--pattern-x,-300px) var(--pattern-y,-300px),#000,transparent)}
+.about-hero.is-pattern-active .about-hero-pattern::after{opacity:.8}
+.about-hero-layout{position:static;display:grid;grid-template-columns:1fr 1fr;gap:3%;align-items:center}
+.about-hero-copy{position:relative;z-index:2}
+.about-hero h1{max-width:580px;font-family:var(--heading);font-size:clamp(60px,5.1vw,81px);font-weight:500;line-height:1;letter-spacing:-.035em;margin:0 0 30px}
+.about-hero h1 em{color:#e9b370}
+.about-hero-copy p{font-size:17px;line-height:1.9;color:#d8dce0;max-width:510px;margin-bottom:36px}
+.about-hero-image{position:absolute;inset:0 0 0 50%;margin:0;overflow:hidden;z-index:1}
+.about-hero-image::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#101f3166,transparent 25%);pointer-events:none}
+.about-hero-image img{width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+.about-purpose{padding-block:125px;background:#fff;scroll-margin-top:90px}
+.about-purpose-inner{display:grid;grid-template-columns:1fr 1fr;gap:12%;align-items:center}
+.about-purpose h2{font-size:clamp(46px,4.5vw,70px);line-height:1.04;letter-spacing:-.025em}
+.about-purpose h2 em{color:#99703c}
+.about-purpose p{font-size:16px;line-height:1.95;color:#4a5159;margin-bottom:22px}
+.about-purpose p:last-child{margin-bottom:0}
+
+.about-page .closing-cta h2{font-size:clamp(36px,3.5vw,50px)}
+.about-page .site-nav>a[aria-current="page"]::after{transform:scaleX(1)}
+@media(max-width:1000px){.about-hero-layout{gap:3%}.about-hero h1{font-size:60px}.about-hero-copy p{font-size:16px}.about-purpose-inner{gap:7%}}
+@media(max-width:760px){.about-hero{padding:0;min-height:auto}.about-hero-layout{width:100%;grid-template-columns:1fr;gap:0}.about-hero-copy{width:90%;max-width:580px;margin-inline:auto;padding:calc(var(--header-height) + 45px) 0 46px}.about-hero h1{font-size:clamp(55px,9.5vw,76px)}.about-hero-image{position:relative;inset:auto;aspect-ratio:1.2;width:100%;grid-column:1;margin:0}
+.about-hero-image::after{display:none}.about-purpose{padding-block:80px}.about-purpose-inner{grid-template-columns:1fr;gap:32px}.about-purpose h2{font-size:48px}.about-purpose p{font-size:15px}}
+@media(max-width:400px){.about-hero h1{font-size:52px}.about-purpose h2{font-size:43px}}
+
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.about-hero-pattern::after{display:none}}
+
+/* Hero buttons retain the shared gold artwork with a soft hover glow. */
+.about-hero .springs-cta{width:230px;height:60px}
+.about-hero .springs-cta::after{content:none}
+.about-hero .springs-cta:hover::before,.about-hero .springs-cta:focus-visible::before{filter:drop-shadow(0 0 8px #e9a65366) drop-shadow(0 0 18px #e9a65333)}
+
+/* All standalone page heroes fill at least one viewport. */
+.about-hero{min-height:100svh}
+
+/* About story: place, preparation and the people supporting the working relationship. */
+.about-morocco{padding:110px 0;background:#f7f0e6}
+.about-morocco-inner{display:grid;grid-template-columns:1fr 1fr;gap:11%;align-items:center}
+.about-morocco-visual{margin:0;aspect-ratio:.9;max-height:620px;overflow:hidden;border-radius:180px 180px 3px 3px;border:1px solid #b9956559}
+.about-morocco-visual img{width:100%;height:100%;object-fit:cover;object-position:55% center}
+.about-morocco h2{font-size:clamp(50px,4.8vw,74px);line-height:1.04;margin-bottom:28px}
+.about-morocco-lead{font-family:var(--heading);font-size:35px;line-height:1.15;margin-bottom:26px;letter-spacing:-.015em}
+.about-morocco-lead em{color:#99703c}
+.about-morocco-copy>p:not(.about-morocco-lead){font-size:15px;line-height:1.9;color:#59616a;margin-bottom:20px}
+.about-language-pair{display:flex;align-items:center;gap:20px;font-family:var(--heading);font-size:29px;margin-top:32px;color:#8b683a}
+.about-language-pair>span:nth-child(2){font-size:21px;color:#b8a183}
+.about-academy{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 90% 100%,#b864352b,transparent 65%),#112338;color:#f4ece2;padding:115px 0}
+.about-academy-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:11%;align-items:start}
+.about-academy h2{font-size:clamp(58px,5.2vw,82px);line-height:1.01;margin-bottom:28px;letter-spacing:-.03em}
+.about-academy h2 em{color:#edc48c}
+.about-academy-heading>p:not(.about-academy-duration){font-size:16px;line-height:1.9;color:#c8d0d7;max-width:360px}
+.about-academy-duration{display:flex;align-items:center;gap:25px;margin-top:54px;color:#edc48c}
+.about-academy-duration strong{font-family:var(--heading);font-size:138px;line-height:.85;font-weight:500;letter-spacing:-.05em}
+.about-academy-duration>span{font-size:12px;line-height:1.9;max-width:160px;color:#e4cfb2}
+.about-academy-subjects{display:grid;gap:37px;padding-top:6px}
+.about-academy-subjects h3{font-family:var(--heading);font-size:36px;font-weight:500;line-height:1.1;letter-spacing:-.015em;margin-bottom:15px}
+.about-academy-subjects p{font-size:15px;line-height:1.9;color:#c8d0d7;max-width:470px}
+.about-partnership{padding:125px 0 160px;background:#fff}
+.about-partnership-inner{display:grid;grid-template-columns:1fr 1fr;gap:11%;align-items:start}
+.about-partnership h2{font-size:clamp(46px,4.5vw,70px);line-height:1.04;letter-spacing:-.025em;margin-bottom:30px}
+.about-partnership h2 em{color:#99703c}
+.about-partnership-copy p{font-size:15px;line-height:1.9;color:#59616a;max-width:470px;margin-bottom:20px}
+.about-working-relationship{display:grid;gap:35px;margin:0;padding:4px 0 0}
+.about-working-relationship dt{font-family:var(--heading);font-size:35px;line-height:1.1;margin-bottom:13px}
+.about-working-relationship dd{font-size:15px;line-height:1.9;color:#59616a;margin:0;max-width:470px}
+@media(max-width:1100px){.about-morocco-inner,.about-academy-inner,.about-partnership-inner{gap:7%}.about-morocco-lead{font-size:32px}.about-morocco-visual{aspect-ratio:.8}.about-academy-subjects h3{font-size:33px}.about-academy-duration{gap:18px}.about-academy-duration strong{font-size:118px}}
+@media(max-width:760px){.about-morocco,.about-academy{padding:80px 0}.about-morocco-inner,.about-academy-inner,.about-partnership-inner{grid-template-columns:1fr;gap:45px}.about-morocco-visual{width:100%;max-width:520px;max-height:480px;aspect-ratio:1.1;justify-self:center;border-radius:160px 160px 3px 3px}.about-morocco-copy{max-width:580px}.about-morocco h2{font-size:52px;margin-bottom:22px}.about-morocco-lead{font-size:32px;margin-bottom:22px}.about-morocco-copy>p:not(.about-morocco-lead){font-size:14px}.about-language-pair{margin-top:26px}.about-academy h2{font-size:61px}.about-academy-heading>p:not(.about-academy-duration){max-width:430px;font-size:15px}.about-academy-duration{margin-top:32px}.about-academy-duration strong{font-size:105px}.about-academy-subjects{gap:30px;padding-top:0}.about-academy-subjects h3{font-size:33px;margin-bottom:12px}.about-academy-subjects p{font-size:14px}.about-partnership{padding:80px 0 130px}.about-partnership h2{font-size:48px}.about-partnership-copy p,.about-working-relationship dd{font-size:14px}.about-working-relationship{gap:30px;padding:0}.about-working-relationship dt{font-size:32px}}
+@media(max-width:400px){.about-morocco h2{font-size:47px}.about-morocco-lead{font-size:29px}.about-academy h2{font-size:56px}.about-academy-subjects h3{font-size:30px}.about-partnership h2{font-size:43px}.about-working-relationship dt{font-size:30px}}
+
+/* Give each explanatory section one headline, then a quieter reading order. */
+.about-uk-hours{margin-top:28px}
+.about-uk-hours strong{display:block;font-family:var(--heading);font-size:31px;font-weight:500;line-height:1.15;letter-spacing:-.015em;color:#8b683a;margin-bottom:13px}
+.about-uk-hours p{font-size:15px;line-height:1.9;color:#59616a}
+.about-academy-inner{display:block}
+.about-academy-heading{text-align:center;max-width:760px;margin:0 auto 62px}
+.about-academy-heading>p:not(.about-academy-duration){max-width:620px;margin-inline:auto;font-size:16px}
+.about-academy-heading p strong{font-weight:600;color:#edc48c}
+.about-academy-subjects{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;padding:0}
+.about-academy-subjects h3{font-size:29px;line-height:1.15;margin-bottom:17px}
+.about-academy-subjects p{font-size:14px;line-height:1.9}
+.about-partnership-inner{display:block}
+.about-partnership-copy{text-align:center;max-width:850px;margin:0 auto 55px}
+.about-partnership-copy p{max-width:650px;margin:0 auto;font-size:16px}
+.about-working-relationship{max-width:900px;margin-inline:auto;gap:30px;padding:0}
+.about-working-relationship>div{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:baseline}
+.about-working-relationship dt{font-family:var(--body);font-size:15px;font-weight:600;line-height:1.6;margin:0}
+.about-working-relationship dd{font-size:15px;max-width:none}
+@media(max-width:1100px){.about-academy-subjects{gap:32px}.about-academy-subjects h3{font-size:27px}.about-working-relationship>div{grid-template-columns:210px 1fr;gap:30px}}
+@media(max-width:760px){.about-uk-hours strong{font-size:29px}.about-uk-hours p{font-size:14px}.about-academy-heading{margin-bottom:42px}.about-academy-heading>p:not(.about-academy-duration){font-size:15px;max-width:530px}.about-academy-subjects{grid-template-columns:1fr;gap:28px;max-width:530px;margin-inline:auto}.about-academy-subjects h3{font-size:28px;margin-bottom:10px}.about-partnership-copy{margin-bottom:38px}.about-partnership-copy p{font-size:15px}.about-working-relationship>div{grid-template-columns:1fr;gap:9px}.about-working-relationship dt{font-size:15px}.about-working-relationship dd{font-size:14px}.about-working-relationship{max-width:530px;gap:27px}}
+
+.about-morocco-copy .about-language-lead{margin-top:28px;margin-bottom:18px}
+.about-academy-icon{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 24px;background:url("assets/process-step.svg") center / contain no-repeat;color:#edc48c}
+.about-academy-icon .icon{width:28px;height:28px;stroke-width:1.35}
+.about-academy-subjects article{text-align:center}
+.about-academy-subjects p{margin-inline:auto}
+@media(max-width:760px){.about-academy-icon{width:68px;height:68px;margin-bottom:20px}.about-academy-subjects{gap:36px}.about-morocco-copy .about-language-lead{margin-top:24px}}

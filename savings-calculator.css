@@ -1,0 +1,54 @@
+/* Original split-panel calculator, with balanced column spacing. */
+.savings-section{background:#fbf7ef;padding:90px 0 100px;scroll-margin-top:100px}
+.savings-section .section-intro{max-width:750px;margin:0 auto 50px;text-align:center}
+.savings-section .section-intro h2{font-size:clamp(42px,4vw,60px);margin-bottom:16px}
+.savings-section .section-intro p{font-size:15px;line-height:1.8;color:#59616a;max-width:620px;margin-inline:auto}
+.savings-calculator{position:relative;isolation:isolate;max-width:1120px;margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:1px;color:#172b40;background:#c4a273;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+.savings-calculator::before{content:"";position:absolute;inset:1px;z-index:-1;background:#fff;clip-path:inherit;pointer-events:none}
+.savings-controls,.savings-results{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.savings-controls{padding:40px;background:#fff}
+.savings-controls>.savings-field,.savings-controls>.savings-assumptions{margin:0}
+.savings-field{margin-bottom:30px}
+.savings-field label,.savings-label-row label{font-size:14px;font-weight:600}
+.savings-label-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.savings-label-row output{font-size:16px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.savings-field select{display:block;width:100%;min-height:48px;margin-top:12px;border:1px solid #cfc5b7;border-radius:4px;background:#fbf7ef;padding:12px;color:#172b40;font-size:13px;cursor:pointer}
+.savings-help{font-size:12px;color:#74736f;line-height:1.7;margin-top:10px}
+.savings-calculator input[type="range"]{display:block;appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:14px 0;background:linear-gradient(to right,#ad8856 0 var(--range-progress,0%),#ded7cd var(--range-progress,0%) 100%);border-radius:3px;cursor:pointer;touch-action:pan-y}
+.savings-calculator input[type="range"]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:3px solid #fff;background:#172b40;border-radius:50%;box-shadow:0 0 0 1px #a88555}
+.savings-calculator input[type="range"]::-moz-range-thumb{width:12px;height:12px;border:3px solid #fff;background:#172b40;border-radius:50%;box-shadow:0 0 0 1px #a88555}
+.savings-calculator input:focus-visible,.savings-calculator select:focus-visible{outline:2px solid #a87836;outline-offset:5px}
+.savings-range-ends{display:flex;justify-content:space-between;font-size:10px;color:#77746f;margin-top:13px}
+.savings-assumptions{margin-top:3px}
+.savings-assumptions summary{display:flex;justify-content:space-between;gap:18px;cursor:pointer;font-size:12px;color:#80592d;list-style:none;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+.savings-assumptions summary::-webkit-details-marker{display:none}
+.savings-assumptions summary>span{font-size:18px;text-decoration:none;line-height:1;transition:transform .15s}
+.savings-assumptions[open] summary>span{transform:rotate(45deg)}
+.savings-assumptions>div{padding-top:8px}
+.savings-assumptions p{font-size:12px;color:#676d74;line-height:1.8;margin-bottom:16px}
+.savings-assumptions .savings-label-row{margin-top:20px}
+.savings-assumptions .savings-label-row label{font-size:12px}
+.savings-results{padding:40px;gap:24px;background:radial-gradient(ellipse at 100% 100%,#a55e3929,transparent 75%),#112338;color:#f4ece2}
+.savings-results h3{font-family:var(--heading);font-size:31px;font-weight:500;line-height:1.2;margin-bottom:0}
+.savings-cost{margin:0}
+.savings-cost>div:first-child>span{display:block;font-size:12px;color:#c5cbd0;margin-bottom:7px}
+.savings-cost strong{display:block;font-size:31px;font-weight:600;line-height:1.3;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.savings-cost strong>span{font-size:12px;font-weight:400;letter-spacing:0;color:#c5cbd0}
+.savings-cost small{display:block;font-size:12px;color:#b4bec7;margin-top:4px}
+.savings-breakdown{font-size:12px;line-height:1.7;color:#d7bb95;margin-top:9px;max-width:330px}
+.savings-total{padding:24px 26px;margin:0;background:#e8bd7e;color:#172b40;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+.savings-total>span{font-size:12px;color:#172b40;font-weight:600}
+.savings-total>strong{display:block;font-family:var(--heading);font-size:62px;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:5px 0 7px;color:#172b40;font-variant-numeric:lining-nums}
+.savings-total p{font-size:12px;line-height:1.7;color:#172b40}
+.savings-percentage{display:block;font-size:11px;margin-top:4px;color:#172b40}
+.savings-result-note{font-size:11px;color:#b4bec7;line-height:1.7;margin-top:0;max-width:350px}
+.savings-no-script{max-width:800px;margin:24px auto;font-size:14px;text-align:center}
+@media(max-width:1000px){.savings-controls,.savings-results{padding:32px 26px}.savings-label-row{flex-wrap:wrap;gap:8px}.savings-field select{font-size:12px}.savings-label-row output{font-size:15px}}
+@media(max-width:700px){.savings-section{padding:72px 0 80px}.savings-section .section-intro{margin-bottom:35px}.savings-section .section-intro h2{font-size:42px}.savings-section .section-intro p{font-size:14px}.savings-calculator{grid-template-columns:1fr;max-width:480px}.savings-controls,.savings-results{justify-content:flex-start;gap:28px}.savings-controls,.savings-results{padding:30px 24px}.savings-label-row{align-items:center}.savings-results h3{font-size:30px}.savings-total>strong{font-size:58px}.savings-field select{font-size:13px}.savings-calculator input[type="range"]::-webkit-slider-thumb{width:24px;height:24px}}
+@media(max-width:360px){.savings-controls,.savings-results{padding:28px 18px}.savings-total{padding:22px 18px}.savings-field select{font-size:11px}.savings-label-row output{font-size:14px}.savings-field label{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.savings-assumptions summary>span{transition:none}}
+
+.savings-cost-springs strong{color:#edc48c}
+.savings-bar{height:5px;background:#ffffff12;margin-top:13px;border-radius:3px;overflow:hidden}
+.savings-bar>span{display:block;height:100%;width:var(--cost-width,100%);background:#92a1af}
+.savings-cost-springs .savings-bar>span{background:#edc48c}

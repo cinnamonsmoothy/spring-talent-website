@@ -1,0 +1,90 @@
+/* Shared touch layouts. Desktop composition stays in the page stylesheets. */
+@media(max-width:900px){
+  .menu-toggle{border:0;border-radius:0;background:transparent;width:44px;height:44px}
+  .menu-toggle .icon{width:28px;height:28px;stroke-width:1.5}
+  .site-header.menu-open{background:#101f31;color:#fff4e6;box-shadow:none}
+  .site-header.menu-open .logo-light{opacity:1}
+  .site-header.menu-open .logo-dark{opacity:0}
+  .site-nav{background:radial-gradient(ellipse at 65% 100%,#b8643566 0%,#a5572e20 48%,transparent 80%),linear-gradient(180deg,#0e1d30,#17293b 60%,#29313b);color:#fff4e6}
+  .site-nav::before{opacity:.13}
+  .site-nav>a,.site-nav .sectors-toggle{color:#fff4e6}
+  .site-nav>a[aria-current],.site-nav .sectors-toggle[aria-expanded="true"]{color:#edc48c}
+  .site-nav .sectors-menu a{color:#edc48c}
+  .site-nav .sectors-menu a:hover,.site-nav .sectors-menu a:focus-visible{color:#fff4e6;background:#ffffff0a}
+}
+@media(max-width:760px){
+  /* Body copy follows a left edge; heroes and icon groups are centered. */
+  .section-intro,.section-intro.centered,.sectors-section .section-intro{text-align:left}
+  .section-intro>p,.section-intro.centered>p,.sectors-section .section-intro>p{margin-inline:0}
+  .process-heading-row,.candidate-features,.security-layout>.section-intro,.sectors-section .section-intro,.property-responsibilities .section-intro{text-align:center}
+  .security-layout>.section-intro p,.sectors-section .section-intro>p,.property-responsibilities .section-intro>p{margin-inline:auto}
+  main .springs-cta,main .price-card .springs-cta,main .role-card .springs-cta,.about-hero .springs-cta{width:100%;max-width:none}
+  .hero-actions,.property-hero-actions{width:100%;flex-direction:column;align-items:stretch;gap:14px}
+  .hero-copy,.about-hero-copy,.property-hero-copy{text-align:center}
+  .hero-description,.about-hero-copy p,.property-hero-copy>p{margin-inline:auto}
+  .hero-benefits{justify-content:center;white-space:normal;gap:14px 20px}
+  .hero-benefits li{font-size:11px;gap:7px}
+  .hero h1{font-size:clamp(40px,11vw,64px);text-wrap:balance;line-height:1.05}
+  .hero-description{font-size:15px;line-height:1.8;max-width:540px}
+  .hero{display:flex;flex-direction:column;justify-content:space-between;padding:0;min-height:100svh}
+  .hero-inner{order:0;width:90%;padding:calc(var(--header-height) + 42px) 0 34px;flex:none}
+  .hero-copy{width:100%;max-width:600px;margin-inline:auto}
+  /* Fit the entire original scene, including the foliage along its top edge. */
+  .hero-art{order:1;position:relative;inset:auto;width:195%;height:auto;aspect-ratio:16 / 9;max-width:none;align-self:flex-end;flex:none;margin-bottom:-14vw;-webkit-mask-image:none;mask-image:none}
+  .hero-poster,.hero-video{object-fit:contain;object-position:center;-webkit-mask-size:contain;mask-size:contain}
+  .hero-zellige{inset:0;width:100%;clip-path:none;bottom:0}
+  .hero-zellige-pattern{width:1600px;height:1600px;left:calc(50% - 800px);top:calc(50% - 800px)}
+  .hero-shading{background:linear-gradient(180deg,#0a121d33,transparent 140px)}
+  .about-hero{padding:0;display:flex;flex-direction:column}
+  .about-hero-layout{width:100%;min-height:100svh;display:flex;flex:1;flex-direction:column;gap:0}
+  .about-hero-copy{width:90%;max-width:580px;padding:calc(var(--header-height) + 42px) 0 38px;flex:none}
+  .about-hero h1{font-size:clamp(49px,12.5vw,76px)}
+  .about-hero-copy p{font-size:15px;line-height:1.8}
+  .about-hero-image{position:relative;inset:auto;width:100%;aspect-ratio:1.2;min-height:290px;flex:1 0 auto;margin:0}
+  .about-hero-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .about-partnership-copy{text-align:left}
+  .about-partnership-copy p{margin-inline:0}
+  .about-purpose-inner,.about-morocco-copy,.about-working-relationship{text-align:left}
+  .property-hero{padding:calc(var(--header-height) + 42px) 0 52px}
+  .property-hero-inner{width:92%}
+  .property-hero-copy{width:100%;max-width:650px}
+  .property-hero h1{font-size:clamp(43px,11.5vw,72px);line-height:1.03;letter-spacing:-.035em;margin-bottom:26px;text-wrap:balance}
+  .property-hero-copy>p{font-size:16px;line-height:1.8;max-width:580px}
+  .property-hero-copy .property-hero-detail{font-size:14px;line-height:1.85;margin:18px auto 28px}
+  .property-hero-copy .property-pilot-note{font-size:11px;line-height:1.7}
+  .property-hero-copy .springs-cta{width:100%;font-size:14px;height:58px}
+  .property-intro-copy,.property-intro-layout>div{text-align:left}
+  .price-card{align-items:stretch;text-align:left}
+  .price-card h3,.price-card>p,.price-card ul{text-align:left}
+  .role-card,.candidate-feature,.security-grid article,.property-task{text-align:center}
+  .role-card ul,.property-task ul{text-align:left}
+  .faq-layout>.section-intro{text-align:center;width:100%;margin-inline:auto}
+  .faq-layout>.section-intro h2{text-align:center}
+  .faq-list summary,.faq-list details p{text-align:left}
+  .savings-section .section-intro,.value-section .section-intro{text-align:left}
+  .savings-section .section-intro p,.value-section .section-intro>p{margin-inline:0}
+  .closing-cta .springs-cta{align-self:stretch}
+}
+@media(max-width:700px){
+  /* Each mobile comparison row is a complete pair; nothing scrolls sideways. */
+  .unified-comparison-wrap{overflow:visible;border:0;width:100%}
+  .unified-comparison{display:block;width:100%;min-width:0;table-layout:auto}
+  .unified-comparison thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .unified-comparison tbody{display:grid;gap:18px}
+  .unified-comparison tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:auto;border:1px solid #c7ad8c80;background:#f1e8dc;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+  .unified-comparison tbody th{grid-column:1 / -1;font-size:16px;padding:13px 16px;border:0;background:#f1e8dc;text-align:left}
+  .unified-comparison tbody td{min-width:0;width:auto;font-size:13px;line-height:1.7;padding:16px 14px;border-top:1px solid #c7ad8c44;overflow-wrap:anywhere;vertical-align:top;text-align:left}
+  .unified-comparison tbody td::before{content:attr(data-label);display:block;font-size:10px;font-weight:700;line-height:1.4;letter-spacing:.015em;color:#7b7369;margin-bottom:10px}
+  .unified-comparison tbody td:last-child::before{color:#edc48c}
+  .unified-comparison .comparison-cost{font-size:20px;line-height:1.35;margin-bottom:10px}
+  .unified-comparison .comparison-cost-note{font-size:12px;line-height:1.75}
+}
+/* Touch screens receive gentle, independent pools of light instead of mouse tracking. */
+@media(max-width:1024px) and (hover:none), (max-width:1024px) and (pointer:coarse){
+  .has-ambient-pattern>.pattern-illumination,.site-nav.has-ambient-pattern>.pattern-illumination{display:block;opacity:var(--ambient-strength,0);transition:none}
+  .has-ambient-pattern .hero-zellige-light{display:block;opacity:var(--ambient-strength,0);transition:none}
+  .has-ambient-pattern .about-hero-pattern::after{display:block;opacity:var(--ambient-strength,0);transition:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .has-ambient-pattern>.pattern-illumination,.site-nav.has-ambient-pattern>.pattern-illumination,.has-ambient-pattern .hero-zellige-light,.has-ambient-pattern .about-hero-pattern::after{display:none}
+}
