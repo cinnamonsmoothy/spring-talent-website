@@ -1,15 +1,12 @@
 (() => {
   'use strict';
   const header = document.querySelector('.site-header');
-  const call = document.querySelector('.discovery-call');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   let frame = 0;
   function render() {
     frame = 0;
     header.classList.toggle('is-scrolled', scrollY > 24);
-    call.classList.toggle('is-visible', scrollY > 60);
-    call.inert = scrollY <= 60;
   }
   function queueRender() { if (!frame) frame = requestAnimationFrame(render); }
   addEventListener('scroll', queueRender, {passive: true});

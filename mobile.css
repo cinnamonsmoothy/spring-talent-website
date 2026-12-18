@@ -30,8 +30,9 @@
   .hero-inner{order:0;width:90%;padding:calc(var(--header-height) + 42px) 0 34px;flex:none}
   .hero-copy{width:100%;max-width:600px;margin-inline:auto}
   /* Fit the entire original scene, including the foliage along its top edge. */
-  .hero-art{order:1;position:relative;inset:auto;width:195%;height:auto;aspect-ratio:16 / 9;max-width:none;align-self:flex-end;flex:none;margin-bottom:-14vw;-webkit-mask-image:none;mask-image:none}
-  .hero-poster,.hero-video{object-fit:contain;object-position:center;-webkit-mask-size:contain;mask-size:contain}
+  .hero-art{order:1;position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1254 / 1254;max-width:none;align-self:center;flex:none;margin-bottom:0;-webkit-mask-image:none;mask-image:none}
+  .hero-poster{object-fit:contain;object-position:center;-webkit-mask-image:none;mask-image:none}
+  .hero-video{display:none}
   .hero-zellige{inset:0;width:100%;clip-path:none;bottom:0}
   .hero-zellige-pattern{width:1600px;height:1600px;left:calc(50% - 800px);top:calc(50% - 800px)}
   .hero-shading{background:linear-gradient(180deg,#0a121d33,transparent 140px)}
@@ -87,4 +88,12 @@
 }
 @media(prefers-reduced-motion:reduce){
   .has-ambient-pattern>.pattern-illumination,.site-nav.has-ambient-pattern>.pattern-illumination,.has-ambient-pattern .hero-zellige-light,.has-ambient-pattern .about-hero-pattern::after{display:none}
+}
+
+@media(max-width:600px){
+  .discovery-call{width:236px;min-height:62px;padding:11px 14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));gap:10px;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+  .discovery-call strong{font-size:12.5px}
+  .discovery-call small{font-size:8.5px;margin-top:3px}
+  .discovery-icon{width:25px;height:25px}
+  .discovery-icon svg{width:24px;height:24px}
 }

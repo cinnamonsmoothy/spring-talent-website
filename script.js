@@ -44,13 +44,14 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const heroVideo = document.querySelector('.hero-video');
 const heroSection = document.querySelector('.hero');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const mobileHero = window.matchMedia('(max-width:760px)');
 let heroVisible = heroSection.getBoundingClientRect().bottom > 0;
 function syncHeroMotion() {
-  const play = heroVisible && !document.hidden && !motionPreference.matches &&
+  const play = heroVisible && !document.hidden && !motionPreference.matches && !mobileHero.matches &&
     !document.documentElement.classList.contains('is-loading');
   if (!play) {
     heroVideo.pause();
-    if (motionPreference.matches) heroVideo.classList.remove('is-playing');
+    if (motionPreference.matches || mobileHero.matches) heroVideo.classList.remove('is-playing');
     return;
   }
   if (!heroVideo.getAttribute('src')) heroVideo.src = heroVideo.dataset.src;
@@ -60,6 +61,7 @@ function syncHeroMotion() {
 heroVideo.addEventListener('playing', () => heroVideo.classList.add('is-playing'));
 heroVideo.addEventListener('error', () => heroVideo.classList.remove('is-playing'));
 motionPreference.addEventListener('change', syncHeroMotion);
+mobileHero.addEventListener('change', syncHeroMotion);
 document.addEventListener('visibilitychange', syncHeroMotion);
 const heroObserver = new IntersectionObserver(entries => {
   heroVisible = entries[0].isIntersecting;
@@ -173,16 +175,5 @@ function syncSmoothScroll() {
 motionPreference.addEventListener('change', syncSmoothScroll);
 finePointer.addEventListener('change', syncSmoothScroll);
 syncSmoothScroll();
-
-// Show the fixed invitation after a small scroll from the top.
-const discoveryCall = document.querySelector('.discovery-call');
-function syncDiscoveryCall() {
-  const pastHero = window.scrollY > 60;
-  discoveryCall.classList.toggle('is-visible', pastHero);
-  discoveryCall.inert = !pastHero;
-}
-window.addEventListener('scroll', syncDiscoveryCall, {passive: true});
-window.addEventListener('pageshow', syncDiscoveryCall);
-syncDiscoveryCall();
 
 document.addEventListener('springs:menu', event => { if (event.detail.open) smoothScroll?.stop(); else smoothScroll?.start(); });

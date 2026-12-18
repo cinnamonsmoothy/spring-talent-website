@@ -80,7 +80,7 @@
     state.layer.style.setProperty(state.kind === 'hero' ? '--pattern-x' : '--backdrop-x', x + 'px');
     state.layer.style.setProperty(state.kind === 'hero' ? '--pattern-y' : '--backdrop-y', y + 'px');
     state.started = now;
-    state.duration = 6000 + Math.random() * 3500;
+    state.duration = 2400 + Math.random() * 1400;
     return true;
   }
   function animatePatterns(now) {

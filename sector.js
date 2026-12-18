@@ -6,7 +6,6 @@ const navLinks = [...document.querySelectorAll('.site-nav a')];
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const faq = document.getElementById('faqs');
-const call = document.querySelector('.discovery-call');
 const sections = navLinks.filter(link => link.hash && link.pathname === location.pathname).map(link => document.querySelector(link.hash)).filter(Boolean);
 const setMenu = window.SpringsNavigation.setMenu;
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -19,8 +18,6 @@ function syncPage() {
   header.classList.toggle('is-faq-hidden', inFaq);
   header.inert = inFaq;
   if (inFaq) setMenu(false);
-  call.classList.toggle('is-visible', scrollY > 60);
-  call.inert = scrollY <= 60;
   const current = sections.filter(section => section.getBoundingClientRect().top <= header.offsetHeight + 65).at(-1);
   navLinks.forEach(link => {
     const active = !!current && link.hash === '#' + current.id;
