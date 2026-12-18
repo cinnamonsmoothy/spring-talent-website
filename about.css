@@ -100,3 +100,12 @@
 .about-academy-subjects article{text-align:center}
 .about-academy-subjects p{margin-inline:auto}
 @media(max-width:760px){.about-academy-icon{width:68px;height:68px;margin-bottom:20px}.about-academy-subjects{gap:36px}.about-morocco-copy .about-language-lead{margin-top:24px}}
+
+/* Give the introduction more presence while keeping the office beside it. */
+.about-hero h1 em{color:#e9a053}
+@media(min-width:761px){
+  .about-hero{min-height:max(100svh,900px);padding-top:calc(var(--header-height) + 90px);padding-bottom:110px}
+  .about-hero h1{font-size:clamp(68px,6.2vw,100px);max-width:100%;margin-bottom:36px}
+  .about-hero-copy p{font-size:18px;line-height:1.85;max-width:540px;margin-bottom:42px}
+  .about-hero .springs-cta{width:min(100%,360px);height:66px;font-size:15px}
+}
