@@ -131,3 +131,14 @@
   .hero-description,.about-hero-copy p,.property-hero-copy>p{font-size:14px;line-height:1.75}
   .property-hero-copy .property-hero-detail{font-size:13px}
 }
+
+.header-call-mobile{display:none}
+@media(max-width:900px){
+  .header-call-desktop{display:none}
+  .header-call-mobile{display:inline}
+  .springs-cta.header-cta{width:112px;max-width:112px;font-size:12px}
+}
+@media(max-width:760px){
+  .hero-fit-line{display:block;width:100%;white-space:nowrap;line-height:1.02}
+  .hero-fit-line>span,.hero-fit-line>em{font-size:inherit}
+}
