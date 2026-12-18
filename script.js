@@ -157,7 +157,7 @@ faqItems.forEach(item => item.addEventListener('toggle', queueFaqHeader));
 syncFaqHeader();
 
 // Smooth desktop wheel/trackpad scrolling; keep touch and reduced motion native.
-const smoothScrollEnabled = true;
+const smoothScrollEnabled = false;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 let smoothScroll;
 function syncSmoothScroll() {
