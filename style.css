@@ -911,3 +911,16 @@ html.nav-open{overflow:hidden}
   .menu-toggle{flex:none;width:36px}
   .footer-credit{padding-bottom:90px}
 }
+
+/* Booking and policy pages share the existing brand typography. */
+.document-main{padding:calc(var(--header-height,100px) + 64px) 0 80px;background:#fff8ee;min-height:70vh}
+.policy-copy{max-width:900px}.document-main h1{font-family:var(--heading);font-size:clamp(42px,6vw,72px);line-height:1.1;margin-bottom:28px}
+.document-main h2{font-family:var(--heading);font-size:34px;margin:38px 0 16px}.document-main h3{margin:24px 0 12px}
+.document-main p{line-height:1.85;margin:16px 0;overflow-wrap:anywhere}.document-main a{text-decoration:underline;text-underline-offset:4px}
+.booking-copy{max-width:1000px;text-align:center}#booking-placeholder{padding:28px 16px;margin:32px 0;background:#f4ece2}#load-calendar{border:0;cursor:pointer;font:inherit}
+#booking-calendar{margin:24px -16px}.about-security{background:#f4ece2}.about-security a{text-decoration:underline;text-underline-offset:4px}
+.property-systems{padding:30px;background:#f4ece2;border-top:1px solid #d6bc94;text-align:left;font-size:14px;line-height:1.8}
+.property-systems h3{font-family:var(--heading);font-size:30px;line-height:1.2;margin-bottom:22px;color:#101f31}.property-systems dl{margin:0}.property-systems dl>div{display:grid;grid-template-columns:210px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid #dfcfb9}.property-systems dt{font-weight:700;color:#101f31}.property-systems dd{margin:0;color:#59616a}.property-systems>p{margin-top:20px;color:#59616a}
+@media(max-width:600px){.property-systems{padding:24px 18px}.property-systems dl>div{grid-template-columns:1fr;gap:6px}.document-main{padding-top:calc(var(--header-height,100px) + 36px)}}
+
+.policy-table-wrap{overflow-x:auto}.policy-copy table{width:100%;border-collapse:collapse;line-height:1.7}.policy-copy th,.policy-copy td{text-align:left;vertical-align:top;padding:16px;border:1px solid #dfcfb9}.policy-copy th{background:#f4ece2}

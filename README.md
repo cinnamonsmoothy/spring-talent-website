@@ -24,7 +24,7 @@ GitHub Pages serves the `main` branch from the repository root. `.nojekyll` keep
 
 ## Content handover
 
-Discovery and pilot enquiries currently use email links. A booking calendar, approved Privacy/Cookie policies, verified ICO registration number and coordinator introduction videos still need to be supplied or connected.
+Booking and pilot CTAs route to `book-call.html`, where the Calendly inline calendar loads automatically on a dark interactive Moroccan patterned background, with a direct booking link as a fallback. General enquiries use enquiries@springstalent.co.uk. `privacy.html` contains the supplied December 2026 policy, with cookie wording updated to match the current site (no analytics, Calendly loaded automatically on the booking page). ICO registration ZC328001 appears in the shared footer and About security section. Coordinator introduction videos still need to be supplied.
 
 The homepage background trial is isolated in `hero-background-preview.css`. Removing its stylesheet link restores the previous background; the original scene poster and video remain unchanged.
 
